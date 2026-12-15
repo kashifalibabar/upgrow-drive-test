@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1b4332" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>UpGrow Private Limited — Drive Setup Test</title>
+  <style>
+    :root {
+      --primary-dark: #1b4332;
+      --accent-green: #2d6a4f;
+      --accent-hover: #245640;
+      --bg-mint: #f1f8f4;
+      --card-white: #ffffff;
+      --text-slate: #1e293b;
+      --text-muted: #64748b;
+      --border-subtle: #cbd5e1;
+      --btn-slate: #0f172a;
+      --btn-slate-hover: #1e293b;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --error-bg: #fee2e2;
+      --error-text: #991b1b;
+      --info-bg: #e0f2fe;
+      --info-text: #075985;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-mint);
+      color: var(--text-slate);
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--accent-green));
+      color: #ffffff;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(27, 67, 50, 0.18);
+    }
+
+    .app-header h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .app-header .subtitle {
+      font-size: 0.85rem;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+
+    .app-header .contact-line {
+      font-size: 0.78rem;
+      opacity: 0.85;
+      margin-top: 6px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 760px;
+      margin: 18px auto;
+      padding: 0 14px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Status Banner */
+    .status-banner {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      border: 1px solid transparent;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-idle {
+      background: #ffffff;
+      color: var(--text-slate);
+      border-color: var(--border-subtle);
+    }
+
+    .status-loading {
+      background: var(--info-bg);
+      color: var(--info-text);
+      border-color: #bae6fd;
+    }
+
+    .status-success {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border-color: #bbf7d0;
+    }
+
+    .status-error {
+      background: var(--error-bg);
+      color: var(--error-text);
+      border-color: #fecaca;
+    }
+
+    /* Form Grid */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .full-width {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-slate);
+      margin-bottom: 5px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 0.95rem;
+      color: var(--text-slate);
+      background: #f8fafc;
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .form-group input:focus {
+      border-color: var(--accent-green);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.12);
+    }
+
+    .helper-text {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Live Preview Pill */
+    .calc-preview {
+      background: var(--bg-mint);
+      border: 1px dashed var(--accent-green);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    /* Buttons */
+    .btn-group {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    @media (min-width: 600px) {
+      .btn-group {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-green);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--btn-slate);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--btn-slate-hover);
+    }
+
+    /* Saved Record Cards */
+    .records-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .record-card {
+      background: #f8fafc;
+      border: 1px solid var(--border-subtle);
+      border-left: 5px solid var(--accent-green);
+      border-radius: 11px;
+      padding: 14px;
+    }
+
+    .record-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .serial-badge {
+      background: var(--primary-dark);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      letter-spacing: 0.3px;
+    }
+
+    .timestamp {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .record-main {
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .record-main strong {
+      color: var(--primary-dark);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px;
+      text-align: center;
+    }
+
+    @media (max-width: 480px) {
+      .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .metric-box span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .metric-box strong {
+      font-size: 0.9rem;
+      color: var(--text-slate);
+    }
+
+    .metric-profit strong {
+      color: #15803d;
+    }
+
+    .metric-pending strong {
+      color: #b45309;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 24px 12px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <h1>UpGrow Private Limited</h1>
+    <div class="subtitle">Landscaping, Commercial Farming &amp; Lawn Care Services</div>
+    <div class="contact-line">Pattoki, Punjab, Pakistan &bull; 0326-8484581 &bull; info@upgrow.pk</div>
+  </header>
+
+  <main class="container">
+
+    <!-- Status Banner -->
+    <div id="statusBanner" class="status-banner status-idle">
+      <span>Status: Ready. Paste your Google Apps Script Web App URL to begin.</span>
+    </div>
+
+    <!-- Setup & Entry Card -->
+    <section class="card">
+      <div class="card-title">
+        <span>Google Drive Connection &amp; Order Entry</span>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group full-width">
+          <label for="webAppUrl">Google Apps Script Web App URL</label>
+          <input type="url" id="webAppUrl" placeholder="https://script.google.com/macros/s/...../exec" />
+          <div class="helper-text">Saved automatically in this browser so you do not have to paste it repeatedly.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="customerName">Customer Name</label>
+          <input type="text" id="customerName" placeholder="e.g., Zaman City Lahore" />
+        </div>
+
+        <div class="form-group">
+          <label for="plantName">Plant Name</label>
+          <input type="text" id="plantName" placeholder="e.g., Monstera Deliciosa / Fine Dhaka" />
+        </div>
+
+        <div class="form-group">
+          <label for="quantity">Quantity</label>
+          <input type="number" id="quantity" placeholder="e.g., 50" min="1" />
+        </div>
+
+        <div class="form-group">
+          <label for="clientBill">Client Bill (PKR)</label>
+          <input type="number" id="clientBill" placeholder="e.g., 75000" min="0" oninput="updateLiveCalc()" />
+        </div>
+
+        <div class="form-group">
+          <label for="totalCost">Total Cost (PKR)</label>
+          <input type="number" id="totalCost" placeholder="e.g., 45000" min="0" oninput="updateLiveCalc()" />
+        </div>
+
+        <div class="form-group">
+          <label for="amountPaid">Amount Paid (PKR)</label>
+          <input type="number" id="amountPaid" placeholder="e.g., 50000" min="0" oninput="updateLiveCalc()" />
+        </div>
+      </div>
+
+      <div class="calc-preview">
+        <span>Est. Profit: <strong id="previewProfit">PKR 0</strong></span>
+        <span>Pending Balance: <strong id="previewPending">PKR 0</strong></span>
+      </div>
+
+      <div class="btn-group">
+        <button id="saveBtn" class="btn btn-primary" onclick="saveToDrive()">Save to Google Drive</button>
+        <button id="loadBtn" class="btn btn-secondary" onclick="loadFromDrive()">Load Saved Records from Drive</button>
+      </div>
+    </section>
+
+    <!-- Saved Records Card -->
+    <section class="card">
+      <div class="card-title">
+        <span>Saved Records in Google Drive</span>
+        <span id="recordCount" style="font-size:0.82rem; color:#64748b;">0 records</span>
+      </div>
+
+      <div id="recordsContainer" class="records-list">
+        <div class="empty-state">No records loaded yet. Click "Load Saved Records from Drive" or save a new order above.</div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const URL_STORAGE_KEY = "upgrow_drive_test_webapp_url";
+
+    // Restore saved Web App URL on load
+    window.addEventListener("DOMContentLoaded", () => {
+      const savedUrl = localStorage.getItem(URL_STORAGE_KEY);
+      if (savedUrl) {
+        document.getElementById("webAppUrl").value = savedUrl;
+        setStatus("Web App URL loaded from browser memory. Ready to test.", "idle");
+      }
+    });
+
+    // Save URL automatically whenever changed
+    document.getElementById("webAppUrl").addEventListener("input", (e) => {
+      localStorage.setItem(URL_STORAGE_KEY, e.target.value.trim());
+    });
+
+    function setStatus(message, type) {
+      const banner = document.getElementById("statusBanner");
+      banner.className = "status-banner status-" + type;
+      banner.innerHTML = "<span>" + message + "</span>";
+    }
+
+    function formatPKR(num) {
+      return "PKR " + Number(num || 0).toLocaleString("en-PK");
+    }
+
+    function updateLiveCalc() {
+      const bill = Number(document.getElementById("clientBill").value || 0);
+      const cost = Number(document.getElementById("totalCost").value || 0);
+      const paid = Number(document.getElementById("amountPaid").value || 0);
+
+      document.getElementById("previewProfit").textContent = formatPKR(bill - cost);
+      document.getElementById("previewPending").textContent = formatPKR(bill - paid);
+    }
+
+    function toggleButtons(disabled) {
+      document.getElementById("saveBtn").disabled = disabled;
+      document.getElementById("loadBtn").disabled = disabled;
+    }
+
+    async function saveToDrive() {
+      const url = document.getElementById("webAppUrl").value.trim();
+      const customerName = document.getElementById("customerName").value.trim();
+      const plantName = document.getElementById("plantName").value.trim();
+      const quantity = document.getElementById("quantity").value;
+      const clientBill = document.getElementById("clientBill").value;
+      const totalCost = document.getElementById("totalCost").value;
+      const amountPaid = document.getElementById("amountPaid").value;
+
+      if (!url || !url.startsWith("https://script.google.com/")) {
+        setStatus("Error: Please paste a valid Google Apps Script Web App URL first.", "error");
+        return;
+      }
+
+      if (!customerName || !plantName || !quantity) {
+        setStatus("Error: Please enter Customer Name, Plant Name, and Quantity.", "error");
+        return;
+      }
+
+      localStorage.setItem(URL_STORAGE_KEY, url);
+      toggleButtons(true);
+      setStatus("Saving order directly to your Google Drive Sheet...", "loading");
+
+      const payload = {
+        customerName,
+        plantName,
+        quantity: Number(quantity),
+        clientBill: Number(clientBill || 0),
+        totalCost: Number(totalCost || 0),
+        amountPaid: Number(amountPaid || 0)
+      };
+
+      try {
+        const response = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (result.status === "success") {
+          setStatus("Success! Saved as " + result.record.serial + " in your Google Drive.", "success");
+          // Clear entry fields after save
+          document.getElementById("customerName").value = "";
+          document.getElementById("plantName").value = "";
+          document.getElementById("quantity").value = "";
+          document.getElementById("clientBill").value = "";
+          document.getElementById("totalCost").value = "";
+          document.getElementById("amountPaid").value = "";
+          updateLiveCalc();
+          // Refresh list from Drive
+          await loadFromDrive(true);
+        } else {
+          setStatus("Script Error: " + (result.message || "Could not save record."), "error");
+        }
+      } catch (err) {
+        setStatus("Connection Error: Make sure Web App is deployed as 'Anyone'. (" + err.message + ")", "error");
+      } finally {
+        toggleButtons(false);
+      }
+    }
+
+    async function loadFromDrive(silentSuccess = false) {
+      const url = document.getElementById("webAppUrl").value.trim();
+
+      if (!url || !url.startsWith("https://script.google.com/")) {
+        setStatus("Error: Please paste a valid Google Apps Script Web App URL first.", "error");
+        return;
+      }
+
+      localStorage.setItem(URL_STORAGE_KEY, url);
+      toggleButtons(true);
+      if (!silentSuccess) {
+        setStatus("Loading saved records from your Google Drive...", "loading");
+      }
+
+      try {
+        const response = await fetch(url);
+        const result = await response.json();
+
+        if (result.status === "success") {
+          renderRecords(result.records || []);
+          if (!silentSuccess) {
+            setStatus("Loaded " + (result.records ? result.records.length : 0) + " record(s) from Google Drive.", "success");
+          }
+        } else {
+          setStatus("Script Error: " + (result.message || "Could not load records."), "error");
+        }
+      } catch (err) {
+        setStatus("Load Error: Check your internet or Web App permissions. (" + err.message + ")", "error");
+      } finally {
+        toggleButtons(false);
+      }
+    }
+
+    function renderRecords(records) {
+      const container = document.getElementById("recordsContainer");
+      const countLabel = document.getElementById("recordCount");
+      countLabel.textContent = records.length + (records.length === 1 ? " record" : " records");
+
+      if (!records.length) {
+        container.innerHTML = '<div class="empty-state">No orders found in your Google Sheet yet. Add your first test order above!</div>';
+        return;
+      }
+
+      container.innerHTML = records.map(rec => `
+        <div class="record-card">
+          <div class="record-top">
+            <span class="serial-badge">${escapeHtml(rec.serial)}</span>
+            <span class="timestamp">${escapeHtml(rec.createdAt)}</span>
+          </div>
+          <div class="record-main">
+            <strong>Customer:</strong> ${escapeHtml(rec.customerName)} &nbsp;|&nbsp;
+            <strong>Plant:</strong> ${escapeHtml(rec.plantName)}
+          </div>
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <span>Qty</span>
+              <strong>${Number(rec.quantity).toLocaleString()}</strong>
+            </div>
+            <div class="metric-box">
+              <span>Bill</span>
+              <strong>${formatPKR(rec.clientBill)}</strong>
+            </div>
+            <div class="metric-box metric-profit">
+              <span>Profit</span>
+              <strong>${formatPKR(rec.profit)}</strong>
+            </div>
+            <div class="metric-box metric-pending">
+              <span>Pending</span>
+              <strong>${formatPKR(rec.pending)}</strong>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text == null ? "" : String(text);
+      return div.innerHTML;
+    }
+  </script>
+</body>
+</html>
